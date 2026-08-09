@@ -374,12 +374,25 @@ def main():
         # 한 줄 설명(=스킬의 핵심 주제)에서 먼저 찾는다 — 정밀도가 높다.
         # 짧은 단어(다크·커서 등)는 본문 전체에서 찾으면 우발적 언급까지 걸려
         # 노이즈가 된다("light-mode-paper-technical" 이 "다크모드"에 걸리는 식).
-        # 설명에 0건일 때만(파스텔·민트처럼 본문에만 있는 단어) 본문까지 넓힌다.
-        scored = run_search('desc')
+        #
+        # 다만 "0건일 때만 본문 확장"은 부정확했다 — desc-tier 에서 우연히 1건만
+        # 걸리면 그걸로 멈춰버려서, 본문에 28건이나 있는 "우주"(space/orbit) 같은
+        # 단어가 1건으로 보고됐다. desc-tier 결과가 적을 때(<MIN_DESC_HITS)는
+        # 본문도 같이 보되, desc 매칭을 위로 오게 점수를 더 준다.
+        MIN_DESC_HITS = 3
+        desc_scored = run_search('desc')
+        # desc-tier 매칭은 본문 매칭보다 항상 더 정밀하므로 큰 가중치를 더해
+        # 정렬에서 항상 위로 오게 한다(우연히 본문 점수가 더 높아 역전되는 것 방지).
+        scored = [(score + 100, name, cat, desc, prev) for score, name, cat, desc, prev in desc_scored]
         used_body = False
-        if not scored:
-            scored = run_search('body')
+        if len(desc_scored) < MIN_DESC_HITS:
+            body_scored = run_search('body')
             used_body = True
+            seen = {name for _score, name, *_ in scored}
+            for score, name, cat, desc, prev in body_scored:
+                if name not in seen:
+                    scored.append((score, name, cat, desc, prev))
+                    seen.add(name)
 
         if not scored:
             print(f'"{query}" 에 맞는 스킬이 없습니다.')
@@ -401,7 +414,7 @@ def main():
             for key, why, _aliases in assoc_hits:
                 print(f'연상 검색: "{key}" 를 직접 다루는 스킬은 없어서 → {why}')
         if used_body:
-            print('(한 줄 설명엔 없어 본문 전체에서 찾았습니다 — 관련도가 느슨할 수 있습니다)')
+            print('(설명만으로는 결과가 적어 본문 전체까지 넓혔습니다 — 위쪽은 설명에서, 아래쪽은 본문에서만 걸린 것이라 관련도가 더 느슨할 수 있습니다)')
         print(f'검색 결과 {len(scored)}개\n')
         for score, name, cat, desc, prev in scored:
             print(f'● {name}  [{CAT_NAMES.get(cat, cat)}]')
