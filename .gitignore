@@ -1,3 +1,4 @@
 .DS_Store
 __pycache__/
 *.pyc
+.auto-update-wrapper.sh

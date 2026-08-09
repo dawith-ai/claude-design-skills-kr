@@ -68,11 +68,32 @@ git pull            # 이 저장소 자체(검색 스크립트·명령)도 최�
 `.mengto-manifest.json` 에 있던 것만** 지우고, 사용자가 따로 넣은 다른 스킬은
 절대 건드리지 않습니다(직접 테스트로 확인).
 
-수동으로 매번 실행하기 귀찮다면, macOS `launchd` 로 주기적(예: 매주)으로
-`update.sh` 를 자동 실행하도록 등록할 수도 있습니다. 원한다면 이슈나 PR로
-요청해 주세요 — 기본값으로 자동 설치하지는 않습니다(로컬에 조용히 도는
-백그라운드 작업을 만드는 거라, 켤지 여부는 사용자가 명시적으로 정하는 게 맞다고
-판단했습니다).
+### 자동 실행 (매주 한 번, macOS · Windows)
+
+수동으로 매번 실행하기 귀찮다면, 아래로 매주 월요일 오전 10시에 자동으로
+`update.sh` 가 돌게 등록할 수 있습니다.
+
+```bash
+./setup-auto-update.sh     # 등록
+./remove-auto-update.sh    # 해제
+```
+
+OS 를 자동 감지해서 등록 방식이 다릅니다.
+
+- **macOS** — `launchd` (LaunchAgent). `~/Library/LaunchAgents/` 에 plist 를 만들고 등록합니다.
+- **Windows** — 작업 스케줄러(`schtasks.exe`). **Git Bash 에서 실행해야 합니다**
+  (git 을 이미 설치했다면 [Git for Windows](https://git-scm.com/downloads/win) 에 포함되어 있습니다).
+  `python3` 도 따로 설치되어 있어야 합니다(Git for Windows 에는 안 들어 있음).
+- 그 외 OS(Linux 등) — 자동 등록 대신 `cron` 에 등록하는 명령을 안내합니다.
+
+로그는 `~/.claude-design-skills-kr-update.log` 에 쌓입니다. 기본값으로 자동
+설치되지는 않습니다 — 로컬에 조용히 도는 백그라운드 작업이라, 켤지 여부는
+사용자가 명시적으로 정하는 게 맞다고 판단했습니다.
+
+> **검증 상태**: macOS 경로는 실제로 등록·실행까지 확인했습니다(`launchctl list` 로
+> 등록 확인, 래퍼를 직접 실행해 로그까지 정상 생성됨). **Windows 경로는 Windows
+> 환경에서 직접 테스트하지 못했습니다** — `schtasks.exe`/`cygpath` 문법은 맞게
+> 작성했지만, 실제 Windows 머신에서 문제가 있으면 이슈로 알려주세요.
 
 설치 후 Claude Code 를 새로 시작하면 `/디자인` 이 바로 뜹니다.
 
