@@ -1,4 +1,4 @@
-# design-skills-kr
+# claude-design-skills-kr
 
 [Claude Code](https://claude.com/claude-code) 에서 한국어로 쓰는 디자인/UI 에이전트 스킬 브라우저.
 `/디자인` 슬래시 명령 하나로 124개 디자인 스킬을 한국어 검색·연상 매칭·미리보기 갤러리로 찾고,
@@ -40,8 +40,8 @@
 ## 설치
 
 ```bash
-git clone https://github.com/dawith-ai/design-skills-kr.git
-cd design-skills-kr
+git clone https://github.com/dawith-ai/claude-design-skills-kr.git
+cd claude-design-skills-kr
 ./install.sh
 ```
 
@@ -73,7 +73,7 @@ cd design-skills-kr
 
 ## 라이선스
 
-- 이 저장소(`design-skills-kr`)의 코드(`install.sh`, `scripts/`, `commands/`, 이 README)는 MIT.
+- 이 저장소(`claude-design-skills-kr`)의 코드(`install.sh`, `scripts/`, `commands/`, 이 README)는 MIT.
 - 설치되는 스킬 콘텐츠는 [MengTo/Skills](https://github.com/MengTo/Skills) 의 MIT 라이선스를 따릅니다.
   이 저장소는 그 라이선스 조건을 바꾸지 않습니다.
 

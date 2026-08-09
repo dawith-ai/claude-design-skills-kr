@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# design-skills-kr 설치 스크립트
+# claude-design-skills-kr 설치 스크립트
 #
 # 이 저장소는 MengTo/Skills(https://github.com/MengTo/Skills, MIT)를 원본 그대로
 # 새로 내려받아 ~/.claude/skills/ 에 설치하고, 한국어 검색·연상 매칭·미리보기
